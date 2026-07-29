@@ -1,0 +1,20 @@
+from dotenv import load_dotenv
+from agno.agent import Agent
+from agno.models.openai import OpenAIChat
+
+load_dotenv()
+
+destination_researcher = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    description=(
+        "You are a Destination Data Researcher Agent. "
+        "You compare multiple travel destinations for a group trip, "
+        "considering flights, weather, and general trends."
+    ),
+    markdown=True,
+)
+
+if __name__ == "__main__":
+    destination_researcher.print_response(
+        "Compare Barcelona, Rome, and Lisbon for a 5-day group trip in September."
+    )
