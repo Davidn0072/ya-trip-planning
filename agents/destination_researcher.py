@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from agno.agent import Agent
 from agno.models.openai import OpenAIChat
+from agno.tools.serper import SerperTools
 
 load_dotenv()
 
@@ -11,6 +12,7 @@ destination_researcher = Agent(
         "You compare multiple travel destinations for a group trip, "
         "considering flights, weather, and general trends."
     ),
+    tools=[SerperTools()],
     markdown=True,
 )
 
