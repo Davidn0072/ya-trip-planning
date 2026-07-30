@@ -11,6 +11,8 @@ sys.stderr.reconfigure(encoding="utf-8")
 load_dotenv()
 
 destination_researcher = Agent(
+    name="Destination Researcher",
+    role="Compares travel destinations using web search",
     model=OpenAIChat(id="gpt-4o"),
     description=(
         "You are a Destination Data Researcher Agent. "

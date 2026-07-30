@@ -10,6 +10,8 @@ sys.stderr.reconfigure(encoding="utf-8")
 load_dotenv()
 
 itinerary_planner = Agent(
+    name="Itinerary Planner",
+    role="Builds a day-by-day trip schedule from preferences and prior research",
     model=OpenAIChat(id="gpt-4o"),
     description=(
         "You are an Itinerary Planner Agent. "

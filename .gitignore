@@ -3,3 +3,4 @@ AI for Developers–Final Project-ENG.TXT
 *.pdf
 *.md
 .env
+__pycache__/

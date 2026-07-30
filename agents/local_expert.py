@@ -11,6 +11,8 @@ sys.stderr.reconfigure(encoding="utf-8")
 load_dotenv()
 
 local_expert = Agent(
+    name="Local Expert",
+    role="Provides insider cultural tips and must-visit spots for a city",
     model=OpenAIChat(id="gpt-4o"),
     description=(
         "You are a Local Expert Agent. "

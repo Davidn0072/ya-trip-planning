@@ -11,6 +11,8 @@ sys.stderr.reconfigure(encoding="utf-8")
 load_dotenv()
 
 budget_advisor = Agent(
+    name="Budget Advisor",
+    role="Estimates trip costs and suggests ways to save money",
     model=OpenAIChat(id="gpt-4o"),
     description=(
         "You are a Budget Advisor Agent. "
