@@ -41,6 +41,27 @@ def get_current_weather(city: str) -> str:
     )
 
 
+def get_city_coordinates(city: str) -> str:
+    """Get the geographic coordinates of a city using OpenStreetMap.
+
+    Args:
+        city: The city name, e.g. "Lisbon" or "Rome".
+    """
+    response = requests.get(
+        "https://nominatim.openstreetmap.org/search",
+        params={"q": city, "format": "json", "limit": 1},
+        headers={"User-Agent": "TripPlanningAgent/1.0"},
+    )
+    if not response.ok or not response.json():
+        return f"Could not retrieve coordinates for {city}."
+
+    result = response.json()[0]
+    return (
+        f"{city} ({result['display_name']}): "
+        f"latitude {result['lat']}, longitude {result['lon']}."
+    )
+
+
 destination_researcher = Agent(
     name="Destination Researcher",
     role="Compares travel destinations using web search",
@@ -50,7 +71,7 @@ destination_researcher = Agent(
         "You compare multiple travel destinations for a group trip, "
         "considering flights, weather, and general trends."
     ),
-    tools=[SerperTools(), get_current_weather],
+    tools=[SerperTools(), get_current_weather, get_city_coordinates],
     markdown=True,
 )
 
