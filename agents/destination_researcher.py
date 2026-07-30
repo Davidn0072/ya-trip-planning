@@ -1,5 +1,7 @@
+import os
 import sys
 
+import requests
 from dotenv import load_dotenv
 from agno.agent import Agent
 from agno.models.openai import OpenAIChat
@@ -10,6 +12,35 @@ sys.stderr.reconfigure(encoding="utf-8")
 
 load_dotenv()
 
+
+def get_current_weather(city: str) -> str:
+    """Get the current weather for a city from OpenWeatherMap.
+
+    Args:
+        city: The city name, e.g. "Lisbon" or "Rome".
+    """
+    response = requests.get(
+        "https://api.openweathermap.org/data/2.5/weather",
+        params={
+            "q": city,
+            "appid": os.environ["OPENWEATHER_API_KEY"],
+            "units": "metric",
+        },
+    )
+    if not response.ok:
+        return f"Could not retrieve weather for {city}: {response.text}"
+
+    data = response.json()
+    description = data["weather"][0]["description"]
+    temp = data["main"]["temp"]
+    feels_like = data["main"]["feels_like"]
+    humidity = data["main"]["humidity"]
+    return (
+        f"Current weather in {city}: {description}, {temp}°C "
+        f"(feels like {feels_like}°C), humidity {humidity}%."
+    )
+
+
 destination_researcher = Agent(
     name="Destination Researcher",
     role="Compares travel destinations using web search",
@@ -19,7 +50,7 @@ destination_researcher = Agent(
         "You compare multiple travel destinations for a group trip, "
         "considering flights, weather, and general trends."
     ),
-    tools=[SerperTools()],
+    tools=[SerperTools(), get_current_weather],
     markdown=True,
 )
 
