@@ -39,5 +39,7 @@ trip_planning_team = Team(
 if __name__ == "__main__":
     trip_planning_team.print_response(
         "Plan a 3-day group trip to Lisbon for 2 people departing from New "
-        "York, with an interest in history and local food, on a mid-range budget."
+        "York, with an interest in history and local food, on a mid-range budget. "
+        "Also tell me the current weather in Lisbon, and convert the total "
+        "estimated budget from USD to ILS."
     )
