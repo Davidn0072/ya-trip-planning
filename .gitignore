@@ -2,6 +2,8 @@ AI for Developers–Final Project-HEB.TXT
 AI for Developers–Final Project-ENG.TXT
 *.pdf
 *.md
+!README_HE.md
+!SETUP_HE.md
 .env
 __pycache__/
 credentials.json
