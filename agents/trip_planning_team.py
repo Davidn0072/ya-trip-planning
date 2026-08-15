@@ -36,10 +36,20 @@ trip_planning_team = Team(
     markdown=True,
 )
 
+#if __name__ == "__main__":
+#    trip_planning_team.print_response(
+#        "Plan a 3-day group trip to Lisbon for 2 people departing from New "
+#        "York, with an interest in history and local food, on a mid-range budget. "
+#        "Also tell me the current weather in Lisbon, and convert the total "
+#        "estimated budget from USD to ILS."
+#    )
+
 if __name__ == "__main__":
     trip_planning_team.print_response(
-        "Plan a 3-day group trip to Lisbon for 2 people departing from New "
-        "York, with an interest in history and local food, on a mid-range budget. "
-        "Also tell me the current weather in Lisbon, and convert the total "
-        "estimated budget from USD to ILS."
+        "Compare Lisbon, Rome, and Barcelona for a 3-day trip for 2 people "
+        "departing from New York, considering history, local food, weather, "
+        "and a mid-range budget. After choosing the most suitable destination, "
+        "build the complete trip plan, including local tips, a day-by-day "
+        "itinerary, estimated budget, and flight and hotel options. "
+        "Also convert the estimated budget from USD to ILS."
     )
